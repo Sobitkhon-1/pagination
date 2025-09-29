@@ -8,13 +8,11 @@ const products = [
 
 const productsPerPage = [3, 3, 4]; // Page1=3, Page2=3, Page3=4
 
-// URLdan page raqamini olish
 function getCurrentPage() {
   const params = new URLSearchParams(window.location.search);
   return parseInt(params.get("page")) || 1;
 }
 
-// URLni yangilash
 function setPage(page) {
   const params = new URLSearchParams(window.location.search);
   params.set("page", page);
@@ -30,7 +28,6 @@ function render() {
   productsDiv.innerHTML = "";
   pageNumbersDiv.innerHTML = "";
 
-  // Hamma page productlarini hisoblash
   let start = 0;
   for (let i = 1; i < currentPage; i++) {
     start += productsPerPage[i - 1];
@@ -38,7 +35,6 @@ function render() {
   let end = start + productsPerPage[currentPage - 1];
   const currentProducts = products.slice(start, end);
 
-  // Productlarni chiqarish
   currentProducts.forEach(p => {
     const card = document.createElement("div");
     card.className = "card";
@@ -46,7 +42,6 @@ function render() {
     productsDiv.appendChild(card);
   });
 
-  // Pagination tugmalari
   productsPerPage.forEach((_, i) => {
     const pageBtn = document.createElement("button");
     pageBtn.textContent = i + 1;
@@ -55,7 +50,6 @@ function render() {
     pageNumbersDiv.appendChild(pageBtn);
   });
 
-  // Next / Prev boshqarish
   document.getElementById("prev").disabled = currentPage === 1;
   document.getElementById("next").disabled = currentPage === productsPerPage.length;
 
@@ -63,5 +57,4 @@ function render() {
   document.getElementById("next").onclick = () => setPage(currentPage + 1);
 }
 
-// Sahifa yuklanganda render
 render();
